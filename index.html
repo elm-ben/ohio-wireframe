@@ -526,9 +526,6 @@
           </div>
           ${ml.method === 'MEASUREMENT' ? `
           <div class="form-group">
-            <label>Measurement Notes
-              <span class="badge badge-info badge-pill" style="font-size:10px">alphanumeric</span>
-            </label>
             <input type="text" class="form-control form-control-sm"
                    value="${escHtml(ml.measurementNote)}" placeholder="e.g. 3 NSPL"
                    oninput="updateMainline(${i},'measurementNote',this.value)" />
