@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Locate Result Entry — Wireframe</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css" />
+  <style>
+    /* ── Marvel Device (base + note8 only) ── */
+    .marvel-device{display:inline-block;position:relative;-webkit-box-sizing:content-box !important;box-sizing:content-box !important}
+    .marvel-device .screen{width:100%;position:relative;height:100%;z-index:3;background:white;overflow:hidden;display:block;border-radius:1px;-webkit-box-shadow:0 0 0 3px #111;box-shadow:0 0 0 3px #111}
+    .marvel-device .top-bar,.marvel-device .bottom-bar{height:3px;background:black;width:100%;display:block}
+    .marvel-device .middle-bar{width:3px;height:4px;top:0px;left:90px;background:black;position:absolute}
+    .marvel-device.note8{width:400px;height:822px;background:black;border-radius:34px;padding:45px 10px}
+    .marvel-device.note8 .overflow{width:100%;height:100%;position:absolute;top:0;left:0;border-radius:34px;overflow:hidden}
+    .marvel-device.note8 .speaker{height:8px;width:56px;left:50%;position:absolute;top:25px;margin-left:-28px;background:#171818;z-index:1;border-radius:8px}
+    .marvel-device.note8 .camera{height:18px;width:18px;left:86px;position:absolute;top:18px;background:#212b36;z-index:1;border-radius:100%}
+    .marvel-device.note8 .camera:before{content:'';height:8px;width:8px;left:-22px;position:absolute;top:5px;background:#212b36;z-index:1;border-radius:100%}
+    .marvel-device.note8 .sensors{height:10px;width:10px;left:120px;position:absolute;top:22px;background:#1d233b;z-index:1;border-radius:100%}
+    .marvel-device.note8 .sensors:before{content:'';height:10px;width:10px;left:18px;position:absolute;top:0;background:#1d233b;z-index:1;border-radius:100%}
+    .marvel-device.note8 .more-sensors{height:16px;width:16px;left:285px;position:absolute;top:18px;background:#33244a;-webkit-box-shadow:0 0 0 2px rgba(255,255,255,0.1);box-shadow:0 0 0 2px rgba(255,255,255,0.1);z-index:1;border-radius:100%}
+    .marvel-device.note8 .more-sensors:before{content:'';height:11px;width:11px;left:40px;position:absolute;top:4px;background:#214a61;z-index:1;border-radius:100%}
+    .marvel-device.note8 .sleep{width:2px;height:56px;background:black;position:absolute;top:288px;right:-2px}
+    .marvel-device.note8 .volume{width:2px;height:120px;background:black;position:absolute;top:168px;left:-2px}
+    .marvel-device.note8 .volume:before{content:'';top:168px;width:2px;position:absolute;left:0;background:black;height:56px}
+    .marvel-device.note8 .inner{width:100%;height:calc(100% - 8px);position:absolute;top:2px;content:'';left:0px;border-radius:34px;border-top:2px solid #9fa0a2;border-bottom:2px solid #9fa0a2;background:black;z-index:1;-webkit-box-shadow:inset 0 0 6px 0 rgba(255,255,255,0.5);box-shadow:inset 0 0 6px 0 rgba(255,255,255,0.5)}
+    .marvel-device.note8 .shadow{-webkit-box-shadow:inset 0 0 60px 0 white,inset 0 0 30px 0 rgba(255,255,255,0.5),0 0 20px 0 white,0 0 20px 0 rgba(255,255,255,0.5);box-shadow:inset 0 0 60px 0 white,inset 0 0 30px 0 rgba(255,255,255,0.5),0 0 20px 0 white,0 0 20px 0 rgba(255,255,255,0.5);height:101%;position:absolute;top:-0.5%;content:'';width:calc(100% - 20px);left:10px;border-radius:38px;z-index:5;pointer-events:none}
+    .marvel-device.note8 .screen{border-radius:14px;-webkit-box-shadow:none;box-shadow:none}
+
+    /* ── Wireframe layout ── */
+    .TicketProcessWireframe {
+      top: 0;
+      box-shadow: 6px 6px 6px rgb(0 0 0 / 30%);
+      height: 100vh;
+      margin: 0;
+      border: 1px solid #eaeaea;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      justify-content: center;
+      gap: 32px;
+      padding: 24px;
+      background-color: #f0f2f5;
+    }
+    .TicketProcessWireframe .tpw-phone {
+      height: 700px;
+      width: 360px;
+      flex-shrink: 0;
+    }
+    .TicketProcessWireframe .tpw-screen {
+      height: 700px;
+      overflow-y: auto;
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+      padding: 12px;
+      background-color: #ffffff;
+    }
+    .TicketProcessWireframe .tpw-screen::-webkit-scrollbar { display: none; }
+    .TicketProcessWireframe .tpw-screen .card { font-size: 13px; }
+    .TicketProcessWireframe .tpw-screen .card-header { padding: 6px 10px; font-size: 13px; }
+    .TicketProcessWireframe .tpw-screen .card-body { padding: 8px 10px; }
+    .TicketProcessWireframe .tpw-screen .form-label,
+    .TicketProcessWireframe .tpw-screen label { margin-bottom: 2px; font-size: 12px; display: block; }
+    .TicketProcessWireframe .tpw-screen .form-group { margin-bottom: 8px; }
+    .TicketProcessWireframe .tpw-screen h5 { font-size: 15px; }
+    .TicketProcessWireframe .tpw-submit-btn { width: 100%; margin-bottom: 16px; }
+
+    /* ── JSON panel ── */
+    .tpw-json-panel {
+      width: 400px;
+      height: 700px;
+      flex-shrink: 0;
+      display: flex;
+      flex-direction: column;
+      background: #272822;
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    .tpw-json-header {
+      padding: 10px 14px 8px;
+      border-bottom: 1px solid #3e3d32;
+      flex-shrink: 0;
+    }
+    .tpw-json-method {
+      font-family: 'Courier New', monospace;
+      font-size: 11px;
+      color: #a6e22e;
+      margin: 0;
+    }
+    .tpw-json-endpoint {
+      font-family: 'Courier New', monospace;
+      font-size: 11px;
+      color: #66d9e8;
+      margin: 0;
+    }
+    .tpw-json-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 12px 14px;
+      scrollbar-width: thin;
+      scrollbar-color: #555 #272822;
+    }
+    .tpw-json-body::-webkit-scrollbar { width: 6px; }
+    .tpw-json-body::-webkit-scrollbar-track { background: #272822; }
+    .tpw-json-body::-webkit-scrollbar-thumb { background: #555; border-radius: 3px; }
+    #json-output {
+      font-family: 'Courier New', monospace;
+      font-size: 12px;
+      background: transparent;
+      color: #f8f8f2;
+      margin: 0;
+      white-space: pre;
+    }
+    .json-key    { color: #f92672; }
+    .json-string { color: #e6db74; }
+    .json-number { color: #ae81ff; }
+    .json-bool   { color: #66d9e8; }
+    .json-null   { color: #75715e; }
+
+    /* ── Misc ── */
+    .badge-info { background-color: #17a2b8; color: #fff; }
+    .text-primary-bold { font-size: 12px; font-weight: bold; color: #007bff; }
+    .text-success-bold { font-size: 12px; font-weight: bold; color: #28a745; }
+    .text-danger-bold  { font-size: 12px; font-weight: bold; color: #dc3545; }
+  </style>
+</head>
+<body>
+
+<div class="TicketProcessWireframe">
+
+  <!-- ── Phone shell ── -->
+  <div class="marvel-device note8 tpw-phone">
+    <div class="inner"></div>
+    <div class="overflow"><div class="shadow"></div></div>
+    <div class="speaker"></div>
+    <div class="sensors"></div>
+    <div class="more-sensors"></div>
+    <div class="sleep"></div>
+    <div class="volume"></div>
+    <div class="camera"></div>
+    <div class="screen tpw-screen">
+
+      <h5 class="mb-1 mt-1">Locate Result Entry</h5>
+      <p class="text-muted mb-2" style="font-size:11px">Wireframe · No data is saved</p>
+
+      <div id="success-alert" class="alert alert-success alert-dismissible" style="display:none">
+        Submitted — check console for payload.
+        <button type="button" class="close" onclick="document.getElementById('success-alert').style.display='none'">
+          <span>&times;</span>
+        </button>
+      </div>
+
+      <!-- ── MAINLINES ── -->
+      <div class="card mb-2">
+        <div class="card-header"><strong>Mainlines</strong></div>
+        <div class="card-body">
+          <div class="form-group">
+            <label for="totalMains">Total Mains Located</label>
+            <input id="totalMains" type="number" min="0" max="10" value="0"
+                   class="form-control form-control-sm" oninput="onTotalMainsChange(this.value)" />
+            <small class="form-text text-muted">Max 10 — drives rows below</small>
+          </div>
+          <div class="form-group">
+            <label for="totalFootage">Total Footage Marked</label>
+            <input id="totalFootage" type="number" class="form-control form-control-sm"
+                   placeholder="e.g. 2630" oninput="s.totalFootage=this.value;updateJson()" />
+          </div>
+          <div id="mainline-rows"></div>
+        </div>
+      </div>
+
+      <!-- ── SERVICE LINES ── -->
+      <div class="card mb-2">
+        <div class="card-header"><strong>Service Lines</strong></div>
+        <div class="card-body">
+          <div class="form-group">
+            <label for="totalServiceLines">Total Service Lines <span class="text-danger">*</span></label>
+            <input id="totalServiceLines" type="number" min="0" class="form-control form-control-sm"
+                   placeholder="Enter total" oninput="s.totalServiceLinesInput=this.value;validateServiceLines();updateJson()" />
+            <div id="service-line-feedback" style="display:none;font-size:11px;margin-top:2px;"></div>
+          </div>
+          <div class="form-group">
+            <label for="conductiveCount">Conductive Services</label>
+            <input id="conductiveCount" type="number" min="0" value="0" class="form-control form-control-sm"
+                   oninput="s.conductiveCount=Math.max(0,parseInt(this.value)||0);validateServiceLines();updateJson()" />
+          </div>
+          <div class="form-group">
+            <label for="lpCount">LP Procedure Services</label>
+            <input id="lpCount" type="number" min="0" value="0" class="form-control form-control-sm"
+                   oninput="onLpCountChange(this.value)" />
+          </div>
+          <div class="form-group">
+            <label for="rpCount">RP Procedure Services</label>
+            <input id="rpCount" type="number" min="0" value="0" class="form-control form-control-sm"
+                   oninput="onRpCountChange(this.value)" />
+          </div>
+          <div class="form-group">
+            <label for="turnbackCount">Turnback Services</label>
+            <input id="turnbackCount" type="number" min="0" value="0" class="form-control form-control-sm"
+                   oninput="onTurnbackCountChange(this.value)" />
+          </div>
+          <div id="lp-entries"></div>
+          <div id="rp-entries"></div>
+          <div id="tb-entries"></div>
+        </div>
+      </div>
+
+      <!-- ── MANDATORY FIELDS ── -->
+      <div class="card mb-2">
+        <div class="card-header"><strong>Mandatory Fields</strong></div>
+        <div class="card-body">
+          <div class="form-group">
+            <label for="locatorName">Locator Name <span class="text-danger">*</span></label>
+            <input id="locatorName" type="text" class="form-control form-control-sm"
+                   placeholder="Full name" oninput="s.locatorName=this.value;updateJson()" />
+          </div>
+          <div class="form-group">
+            <label for="locateDateTime">Date / Time Completed <span class="text-danger">*</span></label>
+            <input id="locateDateTime" type="datetime-local" class="form-control form-control-sm"
+                   oninput="s.locateDateTime=this.value;updateJson()" />
+          </div>
+          <div class="form-group">
+            <label for="isPolygon">Polygon Ticket?</label>
+            <select id="isPolygon" class="form-control form-control-sm" onchange="onIsPolygonChange(this.value)">
+              <option value="">— Select —</option>
+              <option>YES</option>
+              <option>NO</option>
+            </select>
+          </div>
+          <div id="polygon-tpsp-group" class="form-group" style="display:none">
+            <label for="polygonTpSp">TP / SP</label>
+            <select id="polygonTpSp" class="form-control form-control-sm" onchange="s.polygonTpSp=this.value;updateJson()">
+              <option value="">— Select —</option>
+              <option>YES</option>
+              <option>NO</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="positiveResponse">Positive Response → Ohio811 <span class="text-danger">*</span></label>
+            <select id="positiveResponse" class="form-control form-control-sm" onchange="s.positiveResponse=this.value;updateJson()">
+              <option value="">— Select —</option>
+              <option>YES</option>
+              <option>NO</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="photosAttached">Locate Photos Attached <span class="text-danger">*</span></label>
+            <select id="photosAttached" class="form-control form-control-sm" onchange="s.photosAttached=this.value;updateJson()">
+              <option value="">— Select —</option>
+              <option>YES</option>
+              <option>NO</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="comments">Written Comments <span class="text-danger">*</span></label>
+            <textarea id="comments" class="form-control form-control-sm" rows="3"
+                      placeholder="Describe locate results..." oninput="s.comments=this.value;updateJson()"></textarea>
+          </div>
+          <div class="form-group">
+            <label for="turnbackTicket">Turnback Ticket? <span class="text-danger">*</span></label>
+            <select id="turnbackTicket" class="form-control form-control-sm" onchange="onTurnbackTicketChange(this.value)">
+              <option value="">— Select —</option>
+              <option>YES</option>
+              <option>NO</option>
+            </select>
+          </div>
+          <div id="turnback-ticket-details" style="display:none">
+            <div class="form-group">
+              <label for="turnbackAddress">Turnback Address <span class="text-danger">*</span></label>
+              <input id="turnbackAddress" type="text" class="form-control form-control-sm"
+                     placeholder="e.g. 190 GREEN" oninput="s.turnbackAddress=this.value;updateJson()" />
+            </div>
+            <div class="form-group">
+              <label for="turnbackUntoneableFlag">Untoneable Flag? <span class="text-danger">*</span></label>
+              <select id="turnbackUntoneableFlag" class="form-control form-control-sm" onchange="s.turnbackUntoneableFlag=this.value;updateJson()">
+                <option value="">— Select —</option>
+                <option>YES</option>
+                <option>NO</option>
+              </select>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <button class="btn btn-primary tpw-submit-btn" onclick="handleSubmit()">Submit Ticket</button>
+
+    </div><!-- /screen -->
+  </div><!-- /phone -->
+
+  <!-- ── JSON panel ── -->
+  <div class="tpw-json-panel">
+    <div class="tpw-json-header">
+      <p class="tpw-json-method">POST</p>
+      <p class="tpw-json-endpoint">/api/tickets/locate-result</p>
+    </div>
+    <div class="tpw-json-body">
+      <pre id="json-output"></pre>
+    </div>
+  </div>
+
+</div><!-- /TicketProcessWireframe -->
+
+<script>
+  // ── State ──────────────────────────────────────────────────────────────────
+  const s = {
+    locatorName: '', locateDateTime: '',
+    isPolygon: '', polygonTpSp: '',
+    positiveResponse: '', photosAttached: '',
+    comments: '',
+    totalMains: 0, totalFootage: '',
+    mainlines: [],           // [{lineNumber, method, measurementNote}]
+    conductiveCount: 0,
+    lpCount: 0, rpCount: 0, turnbackCount: 0,
+    lpEntries: [],           // [{address, lastProcedureUsed, procedureNumber, highConsequence}]
+    rpEntries: [],           // same shape
+    turnbackEntries: [],     // [{address, reason, untoneableFlag, dpRequest}]
+    turnbackTicket: '', turnbackAddress: '', turnbackUntoneableFlag: '',
+    totalServiceLinesInput: '',
+  };
+
+  const TURNBACK_REASONS = ['', 'UNLOCATABLE', 'PRIVATE PROPERTY', 'NO ACCESS', 'NO FACILITY', 'OTHER'];
+
+  function mkMainline()  { return { lineNumber: '', method: '', measurementNote: '' }; }
+  function mkService()   { return { address: '', lastProcedureUsed: '', procedureNumber: '', highConsequence: '' }; }
+  function mkTurnback()  { return { address: '', reason: '', untoneableFlag: '', dpRequest: '' }; }
+
+  function resize(arr, n, make) {
+    const next = arr.slice(0, n);
+    while (next.length < n) next.push(make());
+    return next;
+  }
+
+  // ── Event handlers ─────────────────────────────────────────────────────────
+  function onTotalMainsChange(raw) {
+    const n = Math.max(0, Math.min(10, parseInt(raw) || 0));
+    s.totalMains = n;
+    s.mainlines = resize(s.mainlines, n, mkMainline);
+    renderMainlineRows();
+    updateJson();
+  }
+
+  function onLpCountChange(raw) {
+    const n = Math.max(0, parseInt(raw) || 0);
+    s.lpCount = n;
+    s.lpEntries = resize(s.lpEntries, n, mkService);
+    renderLpEntries();
+    validateServiceLines();
+    updateJson();
+  }
+
+  function onRpCountChange(raw) {
+    const n = Math.max(0, parseInt(raw) || 0);
+    s.rpCount = n;
+    s.rpEntries = resize(s.rpEntries, n, mkService);
+    renderRpEntries();
+    validateServiceLines();
+    updateJson();
+  }
+
+  function onTurnbackCountChange(raw) {
+    const n = Math.max(0, parseInt(raw) || 0);
+    s.turnbackCount = n;
+    s.turnbackEntries = resize(s.turnbackEntries, n, mkTurnback);
+    renderTurnbackEntries();
+    validateServiceLines();
+    updateJson();
+  }
+
+  function onIsPolygonChange(val) {
+    s.isPolygon = val;
+    s.polygonTpSp = '';
+    document.getElementById('polygonTpSp').value = '';
+    document.getElementById('polygon-tpsp-group').style.display = val === 'YES' ? '' : 'none';
+    updateJson();
+  }
+
+  function onTurnbackTicketChange(val) {
+    s.turnbackTicket = val;
+    s.turnbackAddress = '';
+    s.turnbackUntoneableFlag = '';
+    document.getElementById('turnbackAddress').value = '';
+    document.getElementById('turnbackUntoneableFlag').value = '';
+    document.getElementById('turnback-ticket-details').style.display = val === 'YES' ? '' : 'none';
+    updateJson();
+  }
+
+  function validateServiceLines() {
+    const computed = s.conductiveCount + s.lpCount + s.rpCount + s.turnbackCount;
+    const input = s.totalServiceLinesInput;
+    const el = document.getElementById('totalServiceLines');
+    const fb = document.getElementById('service-line-feedback');
+    if (input === '') {
+      el.classList.remove('is-valid', 'is-invalid');
+      fb.style.display = 'none';
+      return;
+    }
+    const mismatch = parseInt(input) !== computed;
+    el.classList.toggle('is-invalid', mismatch);
+    el.classList.toggle('is-valid', !mismatch);
+    if (mismatch) {
+      fb.style.display = '';
+      fb.style.color = '#dc3545';
+      fb.textContent = `Must equal ${computed} (${s.conductiveCount} Conductive + ${s.lpCount} LP + ${s.rpCount} RP + ${s.turnbackCount} Turnback)`;
+    } else {
+      fb.style.display = '';
+      fb.style.color = '#28a745';
+      fb.textContent = 'Matches breakdown';
+    }
+  }
+
+  function handleSubmit() {
+    const payload = buildApiPayload();
+    console.group('📋 Locate Ticket — Submit');
+    console.log('%cEndpoint', 'font-weight:bold;color:#6c757d', 'POST /api/tickets/locate-result');
+    console.log('%cPayload', 'font-weight:bold;color:#6c757d', payload);
+    console.log('%cJSON', 'font-weight:bold;color:#6c757d', JSON.stringify(payload, null, 2));
+    console.groupEnd();
+    const alert = document.getElementById('success-alert');
+    alert.style.display = '';
+    setTimeout(() => { alert.style.display = 'none'; }, 4000);
+  }
+
+  // ── Payload builder ────────────────────────────────────────────────────────
+  function yesNo(val) {
+    return val === 'YES' ? true : val === 'NO' ? false : null;
+  }
+
+  function serviceEntry(e) {
+    return {
+      address: e.address || null,
+      lastProcedureUsed: e.lastProcedureUsed || null,
+      procedureNumber: e.procedureNumber !== '' ? Number(e.procedureNumber) : null,
+      highConsequenceArea: yesNo(e.highConsequence),
+    };
+  }
+
+  function buildApiPayload() {
+    const payload = {
+      submittedAt: new Date().toISOString(),
+      locator: {
+        name: s.locatorName || null,
+        completedAt: s.locateDateTime || null,
+      },
+      polygonTicket: yesNo(s.isPolygon),
+      positiveResponseSent: yesNo(s.positiveResponse),
+      photosAttached: yesNo(s.photosAttached),
+      comments: s.comments || null,
+      turnbackTicket: yesNo(s.turnbackTicket),
+      mainlines: {
+        totalLocated: s.totalMains,
+        totalFootageMarked: s.totalFootage !== '' ? Number(s.totalFootage) : null,
+        entries: s.mainlines.map(ml => ({
+          lineNumber: ml.lineNumber !== '' ? Number(ml.lineNumber) : null,
+          method: ml.method || null,
+          ...(ml.method === 'MEASUREMENT' && { measurementNote: ml.measurementNote || null }),
+        })),
+      },
+      serviceLines: {
+        totalServiceLines: s.totalServiceLinesInput !== '' ? Number(s.totalServiceLinesInput) : null,
+        conductiveCount: s.conductiveCount,
+        lpProcedureServices: s.lpEntries.map(serviceEntry),
+        rpProcedureServices: s.rpEntries.map(serviceEntry),
+        turnbackServices: s.turnbackEntries.map(e => ({
+          address: e.address || null,
+          reason: e.reason || null,
+          untoneableFlag: yesNo(e.untoneableFlag),
+          dpRequest: yesNo(e.dpRequest),
+        })),
+      },
+    };
+    if (s.isPolygon === 'YES') payload.polygonTpSp = yesNo(s.polygonTpSp);
+    if (s.turnbackTicket === 'YES') {
+      payload.turnbackAddress = s.turnbackAddress || null;
+      payload.turnbackUntoneableFlag = yesNo(s.turnbackUntoneableFlag);
+    }
+    return payload;
+  }
+
+  // ── JSON syntax highlighter ────────────────────────────────────────────────
+  function highlightJson(obj) {
+    const raw = JSON.stringify(obj, null, 2);
+    return raw.replace(
+      /("(?:\\u[a-fA-F0-9]{4}|\\[^u]|[^\\"])*"(?:\s*:)?|true|false|null|-?\d+(?:\.\d*)?(?:[eE][+\-]?\d+)?)/g,
+      function (match) {
+        if (/^"/.test(match)) {
+          return /:$/.test(match)
+            ? `<span class="json-key">${match}</span>`
+            : `<span class="json-string">${match}</span>`;
+        }
+        if (/true|false/.test(match)) return `<span class="json-bool">${match}</span>`;
+        if (/null/.test(match))       return `<span class="json-null">${match}</span>`;
+        return `<span class="json-number">${match}</span>`;
+      }
+    );
+  }
+
+  function updateJson() {
+    document.getElementById('json-output').innerHTML = highlightJson(buildApiPayload());
+  }
+
+  // ── Dynamic renderers ──────────────────────────────────────────────────────
+  function renderMainlineRows() {
+    const container = document.getElementById('mainline-rows');
+    container.innerHTML = s.mainlines.map((ml, i) => `
+      <div class="card mb-1" style="border-color:#adb5bd">
+        <div class="card-header">
+          <small class="text-muted font-weight-bold">Mainline #${i + 1}</small>
+        </div>
+        <div class="card-body">
+          <div class="form-group">
+            <label>Line #</label>
+            <input type="number" class="form-control form-control-sm"
+                   value="${ml.lineNumber}" placeholder="e.g. 123"
+                   oninput="updateMainline(${i},'lineNumber',this.value)" />
+          </div>
+          <div class="form-group">
+            <label>Locate Method</label>
+            <select class="form-control form-control-sm"
+                    onchange="updateMainlineMethod(${i},this.value)">
+              <option value="">— Select —</option>
+              <option ${ml.method==='CONDUCTIVE'?'selected':''}>CONDUCTIVE</option>
+              <option ${ml.method==='INDUCTIVE'?'selected':''}>INDUCTIVE</option>
+              <option ${ml.method==='MEASUREMENT'?'selected':''}>MEASUREMENT</option>
+            </select>
+          </div>
+          ${ml.method === 'MEASUREMENT' ? `
+          <div class="form-group">
+            <label>Measurement Notes
+              <span class="badge badge-info badge-pill" style="font-size:10px">alphanumeric</span>
+            </label>
+            <input type="text" class="form-control form-control-sm"
+                   value="${escHtml(ml.measurementNote)}" placeholder="e.g. 3 NSPL"
+                   oninput="updateMainline(${i},'measurementNote',this.value)" />
+          </div>` : ''}
+        </div>
+      </div>`).join('');
+  }
+
+  function updateMainline(i, key, val) {
+    s.mainlines[i][key] = val;
+    updateJson();
+  }
+
+  function updateMainlineMethod(i, val) {
+    s.mainlines[i].method = val;
+    s.mainlines[i].measurementNote = '';
+    renderMainlineRows();
+    updateJson();
+  }
+
+  function renderLpEntries() {
+    const container = document.getElementById('lp-entries');
+    if (s.lpEntries.length === 0) { container.innerHTML = ''; return; }
+    container.innerHTML = `<p class="text-primary-bold mb-1">LP Procedure Details</p>` +
+      s.lpEntries.map((e, i) => serviceCard('lp', i, e, 'LP')).join('');
+  }
+
+  function renderRpEntries() {
+    const container = document.getElementById('rp-entries');
+    if (s.rpEntries.length === 0) { container.innerHTML = ''; return; }
+    container.innerHTML = `<p class="text-success-bold mb-1">RP Procedure Details</p>` +
+      s.rpEntries.map((e, i) => serviceCard('rp', i, e, 'RP')).join('');
+  }
+
+  function renderTurnbackEntries() {
+    const container = document.getElementById('tb-entries');
+    if (s.turnbackEntries.length === 0) { container.innerHTML = ''; return; }
+    container.innerHTML = `<p class="text-danger-bold mb-1">Turnback Details</p>` +
+      s.turnbackEntries.map((e, i) => turnbackCard(i, e)).join('');
+  }
+
+  function serviceCard(type, i, e, label) {
+    return `
+      <div class="card mb-1" style="border-color:#adb5bd">
+        <div class="card-header">
+          <small class="text-muted font-weight-bold">${label} #${i + 1}</small>
+        </div>
+        <div class="card-body">
+          <div class="form-group">
+            <label>Address</label>
+            <input type="text" class="form-control form-control-sm"
+                   value="${escHtml(e.address)}" placeholder="e.g. 123 GREEN"
+                   oninput="updateServiceEntry('${type}',${i},'address',this.value)" />
+          </div>
+          <div class="form-group">
+            <label>Last Procedure Used</label>
+            <input type="text" class="form-control form-control-sm"
+                   value="${escHtml(e.lastProcedureUsed)}" placeholder="Procedure name"
+                   oninput="updateServiceEntry('${type}',${i},'lastProcedureUsed',this.value)" />
+          </div>
+          <div class="form-group">
+            <label>Procedure #</label>
+            <input type="number" class="form-control form-control-sm"
+                   value="${escHtml(e.procedureNumber)}"
+                   oninput="updateServiceEntry('${type}',${i},'procedureNumber',this.value)" />
+          </div>
+          <div class="form-group">
+            <label>High Consequence Area</label>
+            <select class="form-control form-control-sm"
+                    onchange="updateServiceEntry('${type}',${i},'highConsequence',this.value)">
+              <option value="">— Select —</option>
+              <option ${e.highConsequence==='YES'?'selected':''}>YES</option>
+              <option ${e.highConsequence==='NO'?'selected':''}>NO</option>
+            </select>
+          </div>
+        </div>
+      </div>`;
+  }
+
+  function turnbackCard(i, e) {
+    return `
+      <div class="card mb-1 border-danger">
+        <div class="card-header">
+          <small class="text-danger font-weight-bold">TB #${i + 1}</small>
+        </div>
+        <div class="card-body">
+          <div class="form-group">
+            <label>Address</label>
+            <input type="text" class="form-control form-control-sm"
+                   value="${escHtml(e.address)}" placeholder="e.g. 190 GREEN"
+                   oninput="updateTbEntry(${i},'address',this.value)" />
+          </div>
+          <div class="form-group">
+            <label>Reason</label>
+            <select class="form-control form-control-sm"
+                    onchange="updateTbEntry(${i},'reason',this.value)">
+              ${TURNBACK_REASONS.map(r =>
+                `<option value="${r}" ${e.reason===r?'selected':''}>${r || '— Select —'}</option>`
+              ).join('')}
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Untoneable Flag</label>
+            <select class="form-control form-control-sm"
+                    onchange="updateTbEntry(${i},'untoneableFlag',this.value)">
+              <option value="">— Select —</option>
+              <option ${e.untoneableFlag==='YES'?'selected':''}>YES</option>
+              <option ${e.untoneableFlag==='NO'?'selected':''}>NO</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>DP Request</label>
+            <select class="form-control form-control-sm"
+                    onchange="updateTbEntry(${i},'dpRequest',this.value)">
+              <option value="">— Select —</option>
+              <option ${e.dpRequest==='YES'?'selected':''}>YES</option>
+              <option ${e.dpRequest==='NO'?'selected':''}>NO</option>
+            </select>
+          </div>
+        </div>
+      </div>`;
+  }
+
+  function updateServiceEntry(type, i, key, val) {
+    const arr = type === 'lp' ? s.lpEntries : s.rpEntries;
+    arr[i][key] = val;
+    updateJson();
+  }
+
+  function updateTbEntry(i, key, val) {
+    s.turnbackEntries[i][key] = val;
+    updateJson();
+  }
+
+  function escHtml(str) {
+    return String(str)
+      .replace(/&/g, '&amp;')
+      .replace(/"/g, '&quot;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;');
+  }
+
+  // ── Init ───────────────────────────────────────────────────────────────────
+  updateJson();
+</script>
+</body>
+</html>
