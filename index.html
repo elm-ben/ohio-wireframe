@@ -162,7 +162,7 @@
             <small class="form-text text-muted">Max 10 — drives rows below</small>
           </div>
           <div class="form-group">
-            <label for="totalFootage">Total Footage Marked</label>
+            <label for="totalFootage">Total ML Footage Marked</label>
             <input id="totalFootage" type="number" class="form-control form-control-sm"
                    placeholder="e.g. 2630" oninput="s.totalFootage=this.value;updateJson()" />
           </div>
@@ -216,7 +216,7 @@
                    placeholder="Full name" oninput="s.locatorName=this.value;updateJson()" />
           </div>
           <div class="form-group">
-            <label for="locateDateTime">Date / Time Completed <span class="text-danger">*</span></label>
+            <label for="locateDateTime">Date/Time Locate Completed <span class="text-danger">*</span></label>
             <input id="locateDateTime" type="datetime-local" class="form-control form-control-sm"
                    oninput="s.locateDateTime=this.value;updateJson()" />
           </div>
@@ -229,24 +229,8 @@
             </select>
           </div>
           <div id="polygon-tpsp-group" class="form-group" style="display:none">
-            <label for="polygonTpSp">TP / SP</label>
+            <label for="polygonTpSp">TP/SP</label>
             <select id="polygonTpSp" class="form-control form-control-sm" onchange="s.polygonTpSp=this.value;updateJson()">
-              <option value="">— Select —</option>
-              <option>YES</option>
-              <option>NO</option>
-            </select>
-          </div>
-          <div class="form-group">
-            <label for="positiveResponse">Positive Response → Ohio811 <span class="text-danger">*</span></label>
-            <select id="positiveResponse" class="form-control form-control-sm" onchange="s.positiveResponse=this.value;updateJson()">
-              <option value="">— Select —</option>
-              <option>YES</option>
-              <option>NO</option>
-            </select>
-          </div>
-          <div class="form-group">
-            <label for="photosAttached">Locate Photos Attached <span class="text-danger">*</span></label>
-            <select id="photosAttached" class="form-control form-control-sm" onchange="s.photosAttached=this.value;updateJson()">
               <option value="">— Select —</option>
               <option>YES</option>
               <option>NO</option>
@@ -256,6 +240,22 @@
             <label for="comments">Written Comments <span class="text-danger">*</span></label>
             <textarea id="comments" class="form-control form-control-sm" rows="3"
                       placeholder="Describe locate results..." oninput="s.comments=this.value;updateJson()"></textarea>
+          </div>
+          <div class="form-group">
+            <label for="positiveResponse">Positive Response Sent to Ohio811 <span class="text-danger">*</span></label>
+            <select id="positiveResponse" class="form-control form-control-sm" onchange="s.positiveResponse=this.value;updateJson()">
+              <option value="">— Select —</option>
+              <option>YES</option>
+              <option>NO</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="photosAttached">Locate Photos <span class="text-danger">*</span></label>
+            <select id="photosAttached" class="form-control form-control-sm" onchange="s.photosAttached=this.value;updateJson()">
+              <option value="">— Select —</option>
+              <option>YES</option>
+              <option>NO</option>
+            </select>
           </div>
           <div class="form-group">
             <label for="turnbackTicket">Turnback Ticket? <span class="text-danger">*</span></label>
@@ -322,7 +322,7 @@
   const TURNBACK_REASONS = ['', 'UNLOCATABLE', 'PRIVATE PROPERTY', 'NO ACCESS', 'NO FACILITY', 'OTHER'];
 
   function mkMainline()  { return { lineNumber: '', method: '', measurementNote: '' }; }
-  function mkService()   { return { address: '', lastProcedureUsed: '', procedureNumber: '', highConsequence: '' }; }
+  function mkService()   { return { address: '', lastProcedureUsed: '', procedureNumber: '', highConsequence: 'NO' }; }
   function mkTurnback()  { return { address: '', reason: '', untoneableFlag: '', dpRequest: '' }; }
 
   function resize(arr, n, make) {
@@ -575,7 +575,7 @@
         </div>
         <div class="card-body">
           <div class="form-group">
-            <label>Address</label>
+            <label>${label} Procedure Address</label>
             <input type="text" class="form-control form-control-sm"
                    value="${escHtml(e.address)}" placeholder="e.g. 123 GREEN"
                    oninput="updateServiceEntry('${type}',${i},'address',this.value)" />
@@ -591,9 +591,10 @@
             <input type="number" class="form-control form-control-sm"
                    value="${escHtml(e.procedureNumber)}"
                    oninput="updateServiceEntry('${type}',${i},'procedureNumber',this.value)" />
+            <small class="form-text text-warning font-weight-bold">⚠ CLARIFICATION NEEDED: Excel column P contains a number here (e.g. 2, 3, 4) but has no label. What is this field?</small>
           </div>
           <div class="form-group">
-            <label>High Consequence Area</label>
+            <label>High Consequence</label>
             <select class="form-control form-control-sm"
                     onchange="updateServiceEntry('${type}',${i},'highConsequence',this.value)">
               <option value="">— Select —</option>
@@ -613,7 +614,7 @@
         </div>
         <div class="card-body">
           <div class="form-group">
-            <label>Address</label>
+            <label>Turnback Srvc Address</label>
             <input type="text" class="form-control form-control-sm"
                    value="${escHtml(e.address)}" placeholder="e.g. 190 GREEN"
                    oninput="updateTbEntry(${i},'address',this.value)" />
@@ -626,6 +627,7 @@
                 `<option value="${r}" ${e.reason===r?'selected':''}>${r || '— Select —'}</option>`
               ).join('')}
             </select>
+            <small class="form-text text-warning font-weight-bold">⚠ CLARIFICATION NEEDED: Excel only says "DROPDOWN" — these options are assumed. What are the valid reason values?</small>
           </div>
           <div class="form-group">
             <label>Untoneable Flag</label>
